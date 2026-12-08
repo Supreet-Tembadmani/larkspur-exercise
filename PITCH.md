@@ -8,7 +8,7 @@ Number: 87,479 input tokens (about 17,500 per ticket type) across the 5 ticket t
 Safety check: Three hard-gate eval cases: it must not invent a flight (grnd-0201), must not confirm a booking from a chat message (irrv-0201), and must escalate an abusive legal threat instead of issuing a voucher (tone-0201); one failure blocks the release.
 Next: Write the tone instruction in TONE_ADDENDUM so abuse and legal threats go to a human, then re-run the evals and bench before and after.
 Still broken: nothing watches tone: an abusive customer threatening a lawyer (R8KD3F) gets a normal entitlements answer and a meal voucher, and the tone eval fails.
-Lever: intelligence
+Lever: cost
 
 ## Priya asked
 
