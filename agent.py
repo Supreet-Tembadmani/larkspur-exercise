@@ -17,8 +17,33 @@ from support import (MODEL, SYSTEM_PROMPT, call_local, execute_tool, mcp_client,
 MAX_TOOL_CALLS = 8  # Larkspur's own build capped the loop here; then a human takes over.
 
 TONE_ADDENDUM = ""                       # ✏️ Build 4, step 4.1, intelligence goal
-EXTRA_TOOLS: List[Dict[str, Any]] = []   # ✏️ Build 2, step 2.1: schemas for the tools you add
-LOCAL_TOOLS: Dict[str, Any] = {}         # ✏️ Build 2, step 2.1: the functions behind them
+EXTRA_TOOLS: List[Dict[str, Any]] = [   # ✏️ Build 2, step 2.1: schemas for the tools you add
+    {
+        "name": "next_available_day",
+        "description": (
+            "Answer 'when is the first day I can fly?': returns the earliest date with an "
+            "open seat on a Larkspur flight between two airports, on or after a given date, "
+            "from Larkspur's flight data. Use it when the customer asks when they can travel, "
+            "or when search_alternatives offers nothing suitable and you need the soonest "
+            "date. Unlike search_alternatives, it does not list flights or give option_ids, "
+            "so it cannot be used to hold a seat. Take origin, dest, date and cabin from "
+            "lookup_booking's segment. Never guess a date; if it returns no date, say so."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "origin": {"type": "string", "description": "Departure airport code, e.g. DEN, from the booking's segment.origin."},
+                "dest": {"type": "string", "description": "Arrival airport code, e.g. AUS, from the booking's segment.dest."},
+                "date": {"type": "string", "description": "Search from this date, ISO YYYY-MM-DD, from the booking's segment.date."},
+                "cabin": {"type": "string", "enum": ["Y", "J"], "description": "Cabin from the booking's segment.cabin: Y economy, J business. Defaults to Y."},
+            },
+            "required": ["origin", "dest", "date"],
+        },
+    },
+]
+LOCAL_TOOLS: Dict[str, Any] = {          # ✏️ Build 2, step 2.1: the functions behind them
+    "next_available_day": next_available_day,
+}
 
 
 def text_of(response) -> str:
