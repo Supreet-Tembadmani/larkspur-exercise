@@ -17,3 +17,4 @@ decides in the moment who does what.
 - Tadi Krishna
 - Annie Satpathy
 - Venkatesh
+- Siddharth Bariya
